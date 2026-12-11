@@ -199,6 +199,7 @@ tr.winner td{color:#7ee8d8;font-weight:700}
 .card .cat{font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:700;color:var(--accent);margin-bottom:12px}
 .card h3{font-size:20px;margin-bottom:9px}
 .card p{color:var(--muted);font-size:15.5px;flex:1}
+.card p strong{color:var(--ink)}
 .card .tags{margin:18px 0}
 .card .tag{background:var(--surface2);border-color:var(--line);color:var(--muted)}
 .card a.repo{font-weight:700;color:var(--accent);text-decoration:none;display:inline-flex;align-items:center;gap:7px;min-height:40px}
@@ -328,7 +329,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted);f
         <div class="hero-stats">
           <div class="hstat"><b data-count="7043" data-format="comma">7,043</b><span>customers analysed in featured project</span></div>
           <div class="hstat"><b data-count="0.8416" data-decimals="4">0.8416</b><span>held-out ROC-AUC of selected model</span></div>
-          <div class="hstat"><b data-count="7">7</b><span>projects showcased below, incl. Power BI</span></div>
+          <div class="hstat"><b data-count="8">8</b><span>projects showcased below, incl. Power BI</span></div>
         </div>
       </div>
 
@@ -494,7 +495,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted);f
       <div class="sec-head">
         <p class="kicker">// PROJECTS</p>
         <h2>More work on GitHub</h2>
-        <p>Public repositories spanning Power BI dashboards, computer vision, financial data analysis and data quality. Each card links straight to the code.</p>
+        <p>Public repositories spanning AI automation, Power BI dashboards, computer vision, financial data analysis and data quality. Each card links straight to the code.</p>
       </div>
 
       <div class="filters" role="group" aria-label="Filter projects">
@@ -506,6 +507,14 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted);f
       </div>
 
       <div class="cards" id="cards">
+        <article class="card" data-cat="ai data">
+          <p class="cat">AI AGENT · AUTOML · AUTOMATION</p>
+          <h3>AutoML AI Agent</h3>
+          <p>An intermediate-level autonomous ML/DL automation app with a Streamlit dashboard: give it a task in natural language and it plans the steps, cleans the data, runs EDA, compares models and selects the best one — with ANN and text classification built in and task history saved in SQLite. Verified classification demo: <strong>93.33% accuracy</strong>.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Streamlit</span><span class="tag">scikit-learn</span><span class="tag">SQLite</span><span class="tag">Automation</span></div>
+          <a class="repo" href="https://github.com/sardarmuneeb275/automl-ai-agent" target="_blank" rel="noopener">View repository ↗</a>
+        </article>
+
         <article class="card" data-cat="bi data">
           <p class="cat">POWER BI · BUSINESS INTELLIGENCE</p>
           <h3>Power BI Dashboard — Customer Churn Analytics</h3>
