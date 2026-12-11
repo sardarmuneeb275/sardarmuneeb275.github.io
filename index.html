@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Muhammad Muneeb ul Hassan — Bachelor of Data Science student from Pakistan. Machine learning, customer analytics, computer vision, Power BI dashboards, SQL and generative AI.">
+<meta property="og:title" content="Muhammad Muneeb ul Hassan — Data Science & AI Portfolio">
+<meta property="og:description" content="Aspiring data scientist building real-world AI and analytics projects, including an end-to-end customer churn prediction system (ROC-AUC 0.8416) and a Power BI customer churn dashboard pack.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:,">
+<title>Muhammad Muneeb ul Hassan — Data Science &amp; AI Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6f8; --surface:#ffffff; --surface2:#eef2f5; --ink:#101c26; --muted:#526574;
+  --line:#d9e2e9; --accent:#0b7a6e; --accent-ink:#ffffff; --accent-soft:#dff2ee;
+  --amber:#d97706; --amber-soft:#fdf0dc; --navy:#12293d; --navy-ink:#eaf2f8; --navy-muted:#a9c0d2;
+  --shadow:0 18px 44px rgba(16,40,58,.12);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0b141c; --surface:#12202d; --surface2:#182a3a; --ink:#edf4f9; --muted:#a7bccb;
+    --line:#263d4f; --accent:#2dd4bf; --accent-ink:#06231f; --accent-soft:#123a36;
+    --amber:#f5b453; --amber-soft:#3a2c14; --navy:#0e2233; --navy-ink:#eaf2f8; --navy-muted:#a9c0d2;
+    --shadow:0 18px 44px rgba(0,0,0,.38);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Sans 3",system-ui,sans-serif;font-size:17px;line-height:1.6;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.12;margin:0}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+.mono{font-family:"JetBrains Mono",monospace}
+
+/* Nav */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;min-height:64px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-family:Sora,sans-serif;font-weight:700;margin-right:auto}
+.monogram{width:40px;height:40px;border-radius:11px;background:var(--navy);color:#7ee8d8;display:grid;place-items:center;font-size:14px;letter-spacing:.04em;flex:none}
+.brand small{display:block;font-family:"Source Sans 3",sans-serif;font-weight:600;color:var(--muted);font-size:12.5px;line-height:1.2}
+.navlinks{display:flex;gap:4px}
+.navlinks a{text-decoration:none;color:var(--muted);font-weight:600;padding:10px 12px;border-radius:9px;min-height:40px;display:inline-flex;align-items:center}
+.navlinks a:hover{color:var(--ink);background:var(--surface2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:11px 20px;border-radius:12px;font-weight:700;text-decoration:none;border:1px solid transparent;transition:transform .15s ease,background .15s ease;cursor:pointer;font-size:16px}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+.btn-ghost{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn-nav{min-height:42px;padding:8px 16px;background:var(--navy);color:var(--navy-ink);white-space:nowrap;flex:none}
+.brand{min-width:0}
+@media(max-width:760px){.navlinks{display:none}.brand small{display:none}.brand{font-size:15px;line-height:1.25}.nav{gap:10px}}
+
+/* Hero */
+.hero{padding:64px 0 54px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(560px 320px at 88% -60px,color-mix(in srgb,var(--accent) 18%,transparent),transparent 70%),
+  radial-gradient(460px 300px at -80px 110%,color-mix(in srgb,var(--amber) 13%,transparent),transparent 70%);pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:44px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:14px;padding:7px 14px;border-radius:999px;margin-bottom:20px}
+@media(prefers-color-scheme:dark){.pill{color:#7ee8d8}}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+h1{font-size:clamp(38px,5.4vw,60px);font-weight:800;letter-spacing:-.02em}
+h1 .hl{color:var(--accent)}
+.lede{font-size:clamp(18px,2.2vw,21px);color:var(--muted);margin:20px 0 28px;max-width:34em}
+.lede strong{color:var(--ink)}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:38px;max-width:560px}
+.hstat{border-top:3px solid var(--accent);padding-top:10px}
+.hstat b{font-family:Sora,sans-serif;font-size:26px;display:block;line-height:1.1}
+.hstat span{color:var(--muted);font-size:14px;line-height:1.35;display:block;margin-top:3px}
+
+/* Chart panel */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:26px}
+.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:6px}
+.panel-head h2{font-size:19px}
+.panel-head p{color:var(--muted);font-size:14.5px;margin-top:4px}
+.badge{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;background:var(--amber-soft);color:var(--amber);padding:5px 10px;border-radius:999px;white-space:nowrap}
+.bars{margin-top:20px;display:grid;gap:16px}
+.bar-row{display:grid;grid-template-columns:118px 1fr 62px;align-items:center;gap:12px;background:none;border:0;padding:6px 4px;margin:-6px -4px;border-radius:10px;cursor:pointer;text-align:left;font:inherit;color:inherit;width:calc(100% + 8px)}
+.bar-row:hover,.bar-row.active{background:var(--surface2)}
+.bar-label{font-weight:600;font-size:15px}
+.bar-track{height:22px;background:var(--surface2);border-radius:7px;overflow:hidden}
+.bar-fill{height:100%;border-radius:7px;background:var(--accent);width:0;transition:width .9s ease}
+.bar-fill.hot{background:var(--amber)}
+.bar-val{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:15px;text-align:right}
+.readout{margin-top:20px;background:var(--surface2);border-radius:12px;padding:14px 16px;font-size:15.5px;min-height:74px}
+.readout b{color:var(--accent)}
+.panel-foot{margin-top:14px;color:var(--muted);font-size:13.5px}
+
+/* Sections */
+section{padding:58px 0}
+.sec-head{max-width:720px;margin-bottom:34px}
+.kicker{font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:700;color:var(--accent);margin-bottom:10px}
+.sec-head h2{font-size:clamp(28px,3.6vw,38px);font-weight:800;letter-spacing:-.015em}
+.sec-head p{color:var(--muted);font-size:18px;margin-top:12px}
+
+/* Featured */
+.featured{background:var(--navy);color:var(--navy-ink);border-radius:28px;padding:clamp(26px,4.5vw,48px)}
+.featured .kicker{color:#7ee8d8}
+.featured h3{font-size:clamp(26px,3.4vw,36px);font-weight:800;max-width:20em}
+.featured .desc{color:var(--navy-muted);font-size:18px;margin:16px 0 22px;max-width:46em}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-size:13.5px;font-weight:700;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16)}
+.metrics{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:30px 0}
+.metric{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:18px}
+.metric b{font-family:Sora,sans-serif;font-size:clamp(21px,2.4vw,27px);display:block;color:#fff}
+.metric span{color:var(--navy-muted);font-size:13.5px;line-height:1.4;display:block;margin-top:4px}
+.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:8px}
+.feat-grid h4{font-family:Sora,sans-serif;font-size:17px;margin:0 0 14px;color:#fff}
+.checklist{list-style:none;margin:0;padding:0;display:grid;gap:11px;color:var(--navy-muted)}
+.checklist li{padding-left:28px;position:relative}
+.checklist li::before{content:"✓";position:absolute;left:0;top:0;width:19px;height:19px;border-radius:6px;background:rgba(45,212,191,.18);color:#7ee8d8;font-size:12px;font-weight:800;display:grid;place-items:center}
+.checklist strong{color:var(--navy-ink)}
+table{width:100%;border-collapse:collapse;font-size:15px;table-layout:fixed}
+th:first-child,td:first-child{width:36%}
+th,td{padding:10px 12px;text-align:right;border-bottom:1px solid rgba(255,255,255,.12)}
+th:first-child,td:first-child{text-align:left}
+thead th{color:var(--navy-muted);font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+tr.winner td{color:#7ee8d8;font-weight:700}
+.table-note{color:var(--navy-muted);font-size:14px;margin-top:12px}
+.feat-cta{margin-top:32px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn-light{background:#fff;color:var(--navy)}
+.btn-outline-light{background:transparent;border-color:rgba(255,255,255,.35);color:#fff}
+
+/* Power BI */
+.pbi-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:44px;align-items:center}
+.pbi-copy h2{font-size:clamp(28px,3.6vw,38px);font-weight:800;letter-spacing:-.015em}
+.pbi-copy>p{color:var(--muted);font-size:18px;margin-top:14px}
+.pbi-copy>p strong{color:var(--ink)}
+.pack-list{list-style:none;margin:24px 0;padding:0;display:grid;gap:12px}
+.pack-list li{display:flex;gap:12px;align-items:flex-start;color:var(--muted)}
+.pack-list .tick{width:22px;height:22px;flex:none;border-radius:7px;background:#f2c811;color:#1b1b1b;font-size:13px;font-weight:800;display:grid;place-items:center;margin-top:2px}
+.pack-list strong{color:var(--ink)}
+.pbi-pages{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
+.pbi-pages span{font-size:13.5px;font-weight:700;padding:6px 13px;border-radius:999px;background:var(--amber-soft);color:var(--amber);border:1px solid color-mix(in srgb,var(--amber) 35%,transparent)}
+.btn-pbi{background:#f2c811;color:#1b1b1b}
+.btn-pbi:hover{background:#ffd83d}
+.pbi-note{color:var(--muted);font-size:14.5px;margin-top:14px;max-width:34em}
+.pbi-preview{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.pbi-top{display:flex;align-items:center;gap:10px;background:#f2c811;color:#1b1b1b;padding:13px 20px;font-family:Sora,sans-serif;font-weight:700;font-size:15px}
+.pbi-top .dots{display:flex;gap:6px;margin-left:auto}
+.pbi-top .dots i{width:10px;height:10px;border-radius:50%;background:rgba(27,27,27,.35);display:block}
+.pbi-body{padding:22px}
+.pbi-body h3{font-size:17px;margin-bottom:16px}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.kpi{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:14px}
+.kpi b{font-family:Sora,sans-serif;font-size:clamp(18px,2.2vw,23px);display:block;line-height:1.15}
+.kpi span{color:var(--muted);font-size:12.5px;line-height:1.35;display:block;margin-top:4px}
+.kpi.hot b{color:var(--amber)}
+.mini-chart{border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.mini-chart h4{font-family:Sora,sans-serif;font-size:14.5px;margin:0 0 14px}
+.mini-row{display:grid;grid-template-columns:118px 1fr 58px;align-items:center;gap:11px;margin-bottom:11px;font-size:14px}
+.mini-row:last-child{margin-bottom:0}
+.mini-track{height:16px;background:var(--surface2);border-radius:5px;overflow:hidden}
+.mini-fill{height:100%;border-radius:5px;background:var(--accent)}
+.mini-fill.hot{background:#e8a33d}
+.mini-val{font-family:"JetBrains Mono",monospace;font-weight:700;text-align:right;font-size:13.5px}
+.pbi-tabs{display:flex;gap:6px;flex-wrap:wrap;padding:14px 22px;border-top:1px solid var(--line);background:var(--surface2)}
+.pbi-tabs span{font-size:13px;font-weight:700;color:var(--muted);padding:6px 12px;border-radius:8px}
+.pbi-tabs span.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px rgba(16,40,58,.14)}
+.pbi-caption{color:var(--muted);font-size:13.5px;margin-top:12px;text-align:center}
+
+/* Certifications */
+.certs{margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px}
+.certs h3{font-size:18px;margin-bottom:16px}
+.cert-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:13px 28px}
+.cert-list li{display:flex;gap:11px;align-items:flex-start;font-weight:600}
+.cert-list .medal{width:24px;height:24px;flex:none;border-radius:50%;background:var(--amber-soft);color:var(--amber);display:grid;place-items:center;font-size:13px;font-weight:800;margin-top:1px}
+
+/* Project cards + filter */
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:26px}
+.chip{min-height:42px;padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--navy);color:var(--navy-ink);border-color:var(--navy)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;transition:transform .15s ease,box-shadow .15s ease}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.card .cat{font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:700;color:var(--accent);margin-bottom:12px}
+.card h3{font-size:20px;margin-bottom:9px}
+.card p{color:var(--muted);font-size:15.5px;flex:1}
+.card .tags{margin:18px 0}
+.card .tag{background:var(--surface2);border-color:var(--line);color:var(--muted)}
+.card a.repo{font-weight:700;color:var(--accent);text-decoration:none;display:inline-flex;align-items:center;gap:7px;min-height:40px}
+.card a.repo:hover{text-decoration:underline}
+.card[hidden]{display:none}
+
+/* Skills */
+.skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.skill-group{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px}
+.skill-group h3{font-size:18px;margin-bottom:6px}
+.skill-group>p{color:var(--muted);font-size:15px;margin-bottom:18px}
+.skill-group .tag{background:var(--accent-soft);border-color:transparent;color:var(--ink);font-size:14.5px;padding:7px 14px}
+@media(prefers-color-scheme:dark){.skill-group .tag{color:#c9f5ee}}
+
+/* Process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--surface)}
+.step{padding:26px;border-left:1px solid var(--line)}
+.step:first-child{border-left:0}
+.step .num{font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--amber);font-size:14px;margin-bottom:12px}
+.step h3{font-size:17px;margin-bottom:8px}
+.step p{color:var(--muted);font-size:15px}
+
+/* About + contact */
+.about-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:44px;align-items:start}
+.about-grid>*{min-width:0}
+.about-grid .body p{color:var(--muted);font-size:18px;margin-bottom:16px}
+.about-grid .body p strong{color:var(--ink)}
+.focus{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px}
+.focus li{display:flex;gap:12px;align-items:flex-start}
+.focus .ic{width:36px;height:36px;flex:none;border-radius:10px;background:var(--accent-soft);display:grid;place-items:center}
+.focus .ic svg{width:19px;height:19px;stroke:var(--accent)}
+.focus b{display:block}
+.focus span{color:var(--muted);font-size:15px}
+.contact-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:var(--shadow)}
+.contact-card h3{font-size:21px;margin-bottom:8px}
+.contact-card>p{color:var(--muted);margin-bottom:20px}
+.contact-row{display:flex;align-items:center;gap:14px;padding:15px 0;border-top:1px solid var(--line);text-decoration:none;min-height:56px}
+.contact-row .ic{width:42px;height:42px;flex:none;border-radius:12px;background:var(--navy);display:grid;place-items:center}
+.contact-row .ic svg{width:21px;height:21px;fill:#fff}
+.contact-row b{display:block;line-height:1.3}
+.contact-row span{color:var(--muted);font-size:14.5px;overflow-wrap:anywhere}
+.contact-row .arrow{margin-left:auto;color:var(--muted);font-size:19px}
+a.contact-row:hover b{color:var(--accent)}
+
+footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted);font-size:15px}
+.foot{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.foot a{color:var(--muted);font-weight:600;text-decoration:none;padding:8px 4px;display:inline-flex;min-height:36px;align-items:center}
+.foot a:hover{color:var(--accent)}
+
+@media(max-width:960px){
+  .hero-grid,.feat-grid,.about-grid,.pbi-grid{grid-template-columns:minmax(0,1fr)}
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .metrics{grid-template-columns:repeat(3,1fr)}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .step{border-top:1px solid var(--line)}
+  .step:nth-child(-n+2){border-top:0}
+  .step:nth-child(3){border-left:0}
+}
+@media(max-width:620px){
+  section{padding:42px 0}
+  .hero{padding:40px 0 42px}
+  .hero-stats{grid-template-columns:repeat(3,1fr);gap:10px}
+  .hstat b{font-size:20px}
+  .metrics{grid-template-columns:repeat(2,1fr)}
+  .cards,.skills-grid,.cert-list{grid-template-columns:1fr}
+  .mini-row{grid-template-columns:96px 1fr 52px;gap:8px;font-size:13px}
+  .steps{grid-template-columns:1fr}
+  .step{border-left:0;border-top:1px solid var(--line)}
+  .step:first-child{border-top:0}
+  .bar-row{grid-template-columns:96px 1fr 56px;gap:9px}
+  .bar-label{font-size:14px}
+  th,td{padding:9px 5px;font-size:13.5px;overflow-wrap:break-word}
+  thead th{font-size:11.5px;letter-spacing:0}
+  .hero-cta .btn{flex:1}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Muhammad Muneeb ul Hassan — home">
+      <span class="monogram" aria-hidden="true">MM</span>
+      <span>Muhammad Muneeb ul Hassan<small>Bachelor of Data Science Student</small></span>
+    </a>
+    <nav class="navlinks" aria-label="Sections">
+      <a href="#featured">Featured</a>
+      <a href="#powerbi">Power BI</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-nav" href="https://github.com/sardarmuneeb275" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="pill"><span class="dot" aria-hidden="true"></span> Bachelor of Data Science Student · Pakistan</span>
+        <h1>I turn data into <span class="hl">decisions</span> with machine learning &amp; AI.</h1>
+        <p class="lede">I'm <strong>Muhammad Muneeb ul Hassan</strong>, a Bachelor of Data Science student and aspiring data scientist passionate about building <strong>real-world AI projects</strong> — from predictive models and explainable AI to Power BI dashboards businesses can actually act on.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#featured">View featured project</a>
+          <a class="btn btn-ghost" href="https://github.com/sardarmuneeb275" target="_blank" rel="noopener">GitHub profile ↗</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/muneeb-ul-hassan-22845027b/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hstat"><b data-count="7043" data-format="comma">7,043</b><span>customers analysed in featured project</span></div>
+          <div class="hstat"><b data-count="0.8416" data-decimals="4">0.8416</b><span>held-out ROC-AUC of selected model</span></div>
+          <div class="hstat"><b data-count="7">7</b><span>projects showcased below, incl. Power BI</span></div>
+        </div>
+      </div>
+
+      <div class="panel" aria-label="Interactive chart: churn rate by contract type">
+        <div class="panel-head">
+          <div>
+            <h2>Churn rate by contract type</h2>
+            <p>From my customer churn analysis · IBM Telco dataset</p>
+          </div>
+          <span class="badge">REAL DATA</span>
+        </div>
+        <div class="bars" id="bars">
+          <button type="button" class="bar-row active" data-note="<b>Month-to-month — 42.71% churn.</b> Customers with no long-term commitment leave at roughly 15× the rate of two-year contracts. This is the single strongest churn signal in the data.">
+            <span class="bar-label">Month-to-month</span>
+            <span class="bar-track"><span class="bar-fill hot" data-width="100" style="display:block"></span></span>
+            <span class="bar-val">42.71%</span>
+          </button>
+          <button type="button" class="bar-row" data-note="<b>One-year — 11.27% churn.</b> Even a one-year commitment cuts churn by almost three-quarters compared with month-to-month plans.">
+            <span class="bar-label">One-year</span>
+            <span class="bar-track"><span class="bar-fill" data-width="26.4" style="display:block"></span></span>
+            <span class="bar-val">11.27%</span>
+          </button>
+          <button type="button" class="bar-row" data-note="<b>Two-year — 2.83% churn.</b> Long-term contracts are highly protective, which is why moving customers onto longer terms is a core retention recommendation.">
+            <span class="bar-label">Two-year</span>
+            <span class="bar-track"><span class="bar-fill" data-width="6.6" style="display:block"></span></span>
+            <span class="bar-val">2.83%</span>
+          </button>
+        </div>
+        <div class="readout" id="readout" aria-live="polite"><b>Month-to-month — 42.71% churn.</b> Customers with no long-term commitment leave at roughly 15× the rate of two-year contracts. This is the single strongest churn signal in the data.</div>
+        <p class="panel-foot">Tap a bar to explore. Overall churn across 7,043 customers: 26.54%.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURED PROJECT -->
+  <section id="featured" style="padding-top:14px">
+    <div class="wrap">
+      <div class="featured">
+        <p class="kicker">// FEATURED PROJECT</p>
+        <h3>Customer Churn Prediction &amp; AI-Powered Customer Analytics</h3>
+        <p class="desc">An end-to-end data science system for a telecom company: it identifies which customers are likely to cancel, explains why, and quantifies the revenue at risk — so retention teams know exactly where to act first.</p>
+        <div class="tags">
+          <span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">SHAP</span>
+          <span class="tag">Streamlit</span><span class="tag">SQL</span><span class="tag">Plotly</span><span class="tag">Power BI</span>
+          <span class="tag">Pandas</span><span class="tag">Jupyter</span>
+        </div>
+
+        <div class="metrics">
+          <div class="metric"><b>7,043</b><span>customers in the IBM Telco dataset</span></div>
+          <div class="metric"><b>26.54%</b><span>overall churn rate identified</span></div>
+          <div class="metric"><b>0.8416</b><span>ROC-AUC, held-out test set (0.8417 calibrated)</span></div>
+          <div class="metric"><b>528</b><span>high-risk customers flagged for retention</span></div>
+          <div class="metric"><b>$44,266</b><span>monthly revenue at risk quantified</span></div>
+        </div>
+
+        <div class="feat-grid">
+          <div>
+            <h4>What I built</h4>
+            <ul class="checklist">
+              <li><strong>Data pipeline</strong> — cleaning, type correction, missing-value handling and feature engineering with no data leakage (preprocessing inside the sklearn pipeline).</li>
+              <li><strong>Exploratory analysis</strong> — churn patterns by contract, payment method, tenure and charges, turned into business insights.</li>
+              <li><strong>Three models compared</strong> — Logistic Regression, Decision Tree and Random Forest, tuned with RandomizedSearchCV and probability-calibrated.</li>
+              <li><strong>Explainable AI</strong> — SHAP explanations showing the main factors behind each prediction.</li>
+              <li><strong>Prediction app</strong> — a Streamlit interface returning churn probability, risk band and a suggested retention action.</li>
+              <li><strong>BI dashboards &amp; SQL</strong> — an interactive Plotly dashboard plus an import-ready Power BI dashboard pack (dataset, DAX measures, Power Query script and theme), with executed SQL queries.</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Model comparison (held-out test set)</h4>
+            <table>
+              <thead><tr><th>Model</th><th>Accuracy</th><th>Recall</th><th>F1</th><th>ROC-AUC</th></tr></thead>
+              <tbody>
+                <tr class="winner"><td>Logistic Regression ✓</td><td>0.7395</td><td>0.7888</td><td>0.6165</td><td>0.8416</td></tr>
+                <tr><td>Random Forest</td><td>0.7743</td><td>0.7112</td><td>0.6259</td><td>0.8394</td></tr>
+                <tr><td>Decision Tree</td><td>0.7573</td><td>0.7487</td><td>0.6208</td><td>0.8331</td></tr>
+              </tbody>
+            </table>
+            <p class="table-note">Logistic Regression was selected for the best ROC-AUC and recall — in a retention queue, missing a customer who is about to leave costs more than a false alarm.</p>
+            <h4 style="margin-top:26px">Key findings</h4>
+            <ul class="checklist">
+              <li>Electronic-check payers churn at <strong>45.29%</strong>, vs ~15–17% for automatic payment.</li>
+              <li>Customers in their first year churn at <strong>47.44%</strong> — early tenure is the danger zone.</li>
+              <li>Churners pay more per month ($74.44 vs $61.27) — a price/value signal worth investigating.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="feat-cta">
+          <a class="btn btn-light" href="https://github.com/sardarmuneeb275/customer-churn-prediction-analytics" target="_blank" rel="noopener">View code &amp; documentation on GitHub ↗</a>
+          <a class="btn btn-outline-light" href="https://github.com/sardarmuneeb275/customer-churn-prediction-analytics/tree/main/powerbi" target="_blank" rel="noopener">Power BI dashboard pack ↗</a>
+          <a class="btn btn-outline-light" href="#projects">See more projects</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- POWER BI DASHBOARD -->
+  <section id="powerbi" style="padding-top:6px">
+    <div class="wrap pbi-grid">
+      <div class="pbi-copy">
+        <p class="kicker">// BUSINESS INTELLIGENCE</p>
+        <h2>Power BI Dashboard — Customer Churn Analytics</h2>
+        <p>The churn findings, rebuilt for the boardroom: an <strong>import-ready Power BI dashboard pack</strong> on the same 7,043-customer dataset, so the KPIs behind the model — churn rate, high-risk customers and revenue at risk — can be explored interactively in Power BI.</p>
+        <ul class="pack-list">
+          <li><span class="tick" aria-hidden="true">✓</span><span><strong>Prepared dataset</strong> — 7,043 customers, cleaned and modelled-ready for import.</span></li>
+          <li><span class="tick" aria-hidden="true">✓</span><span><strong>DAX measures</strong> — total customers, 26.54% churn rate, 528 high-risk customers and $44,266/month revenue at risk as ready-to-use measures.</span></li>
+          <li><span class="tick" aria-hidden="true">✓</span><span><strong>Power Query script</strong> — repeatable data preparation steps for refreshing the report.</span></li>
+          <li><span class="tick" aria-hidden="true">✓</span><span><strong>Report theme &amp; 3-page layout guide</strong> — a consistent visual style and page-by-page build instructions.</span></li>
+        </ul>
+        <div class="pbi-pages" aria-label="Report pages">
+          <span>Page 1 · Executive Overview</span>
+          <span>Page 2 · Risk &amp; Revenue</span>
+          <span>Page 3 · Customer Insights</span>
+        </div>
+        <a class="btn btn-pbi" href="https://github.com/sardarmuneeb275/customer-churn-prediction-analytics/tree/main/powerbi" target="_blank" rel="noopener">Get the Power BI pack on GitHub ↗</a>
+        <p class="pbi-note">This ships as a dashboard pack ready to build in Power BI Desktop — dataset, measures, queries, theme and layout guide included — rather than a published .pbix file.</p>
+      </div>
+
+      <div>
+        <div class="pbi-preview" role="img" aria-label="Preview of the Power BI report layout: KPI cards showing 7,043 total customers, 26.54 percent churn rate, 528 high-risk customers and 44,266 dollars monthly revenue at risk, with a bar chart of churn by contract type">
+          <div class="pbi-top">Customer Churn Analytics <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <div class="pbi-body">
+            <h3>Executive Overview</h3>
+            <div class="kpi-grid">
+              <div class="kpi"><b>7,043</b><span>Total customers</span></div>
+              <div class="kpi hot"><b>26.54%</b><span>Churn rate</span></div>
+              <div class="kpi hot"><b>528</b><span>High-risk customers</span></div>
+              <div class="kpi hot"><b>$44,266</b><span>Revenue at risk / month</span></div>
+            </div>
+            <div class="mini-chart">
+              <h4>Churn rate by contract type</h4>
+              <div class="mini-row"><span>Month-to-month</span><span class="mini-track"><span class="mini-fill hot" style="display:block;width:100%"></span></span><span class="mini-val">42.71%</span></div>
+              <div class="mini-row"><span>One-year</span><span class="mini-track"><span class="mini-fill" style="display:block;width:26.4%"></span></span><span class="mini-val">11.27%</span></div>
+              <div class="mini-row"><span>Two-year</span><span class="mini-track"><span class="mini-fill" style="display:block;width:6.6%"></span></span><span class="mini-val">2.83%</span></div>
+            </div>
+          </div>
+          <div class="pbi-tabs" aria-hidden="true">
+            <span class="on">Executive Overview</span><span>Risk &amp; Revenue</span><span>Customer Insights</span>
+          </div>
+        </div>
+        <p class="pbi-caption">Report layout preview — KPI cards and visuals from the pack, using the project's real figures.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MORE PROJECTS -->
+  <section id="projects" style="padding-top:6px">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">// PROJECTS</p>
+        <h2>More work on GitHub</h2>
+        <p>Public repositories spanning Power BI dashboards, computer vision, financial data analysis and data quality. Each card links straight to the code.</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button type="button" class="chip" data-filter="all" aria-pressed="true">All projects</button>
+        <button type="button" class="chip" data-filter="ai" aria-pressed="false">AI &amp; Machine Learning</button>
+        <button type="button" class="chip" data-filter="data" aria-pressed="false">Data Analysis</button>
+        <button type="button" class="chip" data-filter="bi" aria-pressed="false">BI &amp; Dashboards</button>
+        <button type="button" class="chip" data-filter="more" aria-pressed="false">More work</button>
+      </div>
+
+      <div class="cards" id="cards">
+        <article class="card" data-cat="bi data">
+          <p class="cat">POWER BI · BUSINESS INTELLIGENCE</p>
+          <h3>Power BI Dashboard — Customer Churn Analytics</h3>
+          <p>An import-ready Power BI pack on 7,043 customers: prepared dataset, DAX measures, Power Query script, report theme and a 3-page layout guide (Executive Overview, Risk &amp; Revenue, Customer Insights). KPI cards track 26.54% churn, 528 high-risk customers and $44,266/month revenue at risk.</p>
+          <div class="tags"><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Power Query</span><span class="tag">Data Modelling</span></div>
+          <a class="repo" href="https://github.com/sardarmuneeb275/customer-churn-prediction-analytics/tree/main/powerbi" target="_blank" rel="noopener">View dashboard pack ↗</a>
+        </article>
+
+        <article class="card" data-cat="ai">
+          <p class="cat">COMPUTER VISION · DEEP LEARNING</p>
+          <h3>Facial Emotion Recognition</h3>
+          <p>A computer vision / deep learning project that recognises human emotions from facial images.</p>
+          <div class="tags"><span class="tag">Deep Learning</span><span class="tag">Computer Vision</span><span class="tag">Python</span></div>
+          <a class="repo" href="https://github.com/sardarmuneeb275/facial-emotion-recognition" target="_blank" rel="noopener">View repository ↗</a>
+        </article>
+
+        <article class="card" data-cat="data">
+          <p class="cat">FINANCIAL DATA ANALYSIS</p>
+          <h3>Tesla &amp; GameStop Stock Analysis</h3>
+          <p>Exploratory analysis of Tesla and GameStop stock data — trends, volatility and trading patterns visualised in Python.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Data Visualisation</span></div>
+          <a class="repo" href="https://github.com/sardarmuneeb275/tesla-gamestop-stock-analysis" target="_blank" rel="noopener">View repository ↗</a>
+        </article>
+
+        <article class="card" data-cat="data">
+          <p class="cat">DATA QUALITY · PYTHON</p>
+          <h3>UrbanNest Data Quality Audit</h3>
+          <p>A Python-based audit that profiles a dataset for quality issues — missing values, inconsistencies and anomalies — before analysis begins.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Data Quality</span><span class="tag">Pandas</span></div>
+          <a class="repo" href="https://github.com/sardarmuneeb275/urbannest-data-quality-audit" target="_blank" rel="noopener">View repository ↗</a>
+        </article>
+
+        <article class="card" data-cat="more">
+          <p class="cat">SOFTWARE PROJECT</p>
+          <h3>Chatboard BMS</h3>
+          <p>A public software project on my GitHub — explore the repository for the code and project details.</p>
+          <div class="tags"><span class="tag">GitHub</span><span class="tag">Open Source</span></div>
+          <a class="repo" href="https://github.com/sardarmuneeb275/Chatboard-BMS" target="_blank" rel="noopener">View repository ↗</a>
+        </article>
+
+        <article class="card" data-cat="more">
+          <p class="cat">PORTFOLIO</p>
+          <h3>Data Science Portfolio</h3>
+          <p>My data science portfolio repository — a home for notebooks, experiments and project work as I learn and build.</p>
+          <div class="tags"><span class="tag">Data Science</span><span class="tag">Jupyter</span><span class="tag">Python</span></div>
+          <a class="repo" href="https://github.com/sardarmuneeb275/Data-Science-Portfolio" target="_blank" rel="noopener">View repository ↗</a>
+        </article>
+
+        <article class="card" data-cat="ai">
+          <p class="cat">MACHINE LEARNING · ANALYTICS</p>
+          <h3>Customer Churn Prediction</h3>
+          <p>The featured project above: churn modelling on 7,043 telecom customers with SHAP explanations, a Streamlit app and a Plotly dashboard.</p>
+          <div class="tags"><span class="tag">scikit-learn</span><span class="tag">SHAP</span><span class="tag">Streamlit</span><span class="tag">SQL</span></div>
+          <a class="repo" href="https://github.com/sardarmuneeb275/customer-churn-prediction-analytics" target="_blank" rel="noopener">View repository ↗</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" style="padding-top:6px">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">// SKILLS</p>
+        <h2>Tools I work with</h2>
+        <p>The stack behind the projects above — from raw data to a model and dashboard someone can use.</p>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h3>Programming &amp; Data</h3>
+          <p>Cleaning, wrangling and querying data at scale.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">R</span><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">SQL</span><span class="tag">Jupyter</span></div>
+        </div>
+        <div class="skill-group">
+          <h3>Machine Learning &amp; AI</h3>
+          <p>Predictive models, deep learning and explainability.</p>
+          <div class="tags"><span class="tag">Machine Learning</span><span class="tag">scikit-learn</span><span class="tag">Deep Learning</span><span class="tag">CNNs</span><span class="tag">RNNs</span><span class="tag">LSTMs</span><span class="tag">NLP</span><span class="tag">Computer Vision</span><span class="tag">Generative AI / LLMs</span><span class="tag">SHAP</span></div>
+        </div>
+        <div class="skill-group">
+          <h3>Visualisation &amp; BI</h3>
+          <p>Charts and dashboards that make findings obvious.</p>
+          <div class="tags"><span class="tag">Power BI</span><span class="tag">Tableau</span><span class="tag">Matplotlib</span><span class="tag">Seaborn</span><span class="tag">Plotly</span><span class="tag">Streamlit</span></div>
+        </div>
+        <div class="skill-group">
+          <h3>Workflow &amp; Delivery</h3>
+          <p>Reproducible, documented, shareable work.</p>
+          <div class="tags"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Selenium Automation</span><span class="tag">Web Scraping</span><span class="tag">Documentation</span><span class="tag">Business Reporting</span></div>
+        </div>
+      </div>
+
+      <div class="certs">
+        <h3>Certifications</h3>
+        <ul class="cert-list">
+          <li><span class="medal" aria-hidden="true">✓</span>Google Data Analytics</li>
+          <li><span class="medal" aria-hidden="true">✓</span>Google Advanced Data Analytics</li>
+          <li><span class="medal" aria-hidden="true">✓</span>Machine Learning Specialization — DeepLearning.AI</li>
+          <li><span class="medal" aria-hidden="true">✓</span>Business Intelligence Professional Certificate</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section style="padding-top:6px">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">// HOW I WORK</p>
+        <h2>From question to answer</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><p class="num">01</p><h3>Understand the problem</h3><p>Start with the business question — who will use this, and what decision will it change?</p></div>
+        <div class="step"><p class="num">02</p><h3>Explore &amp; clean the data</h3><p>Profile quality, fix types and missing values, and find the patterns worth modelling.</p></div>
+        <div class="step"><p class="num">03</p><h3>Model &amp; validate honestly</h3><p>Compare models on held-out data, tune carefully, and report real metrics — never inflated ones.</p></div>
+        <div class="step"><p class="num">04</p><h3>Communicate &amp; ship</h3><p>Dashboards, apps and clear recommendations so the results lead to action.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT + CONTACT -->
+  <section id="about" style="padding-top:6px">
+    <div class="wrap about-grid">
+      <div class="body">
+        <div class="sec-head" style="margin-bottom:20px">
+          <p class="kicker">// ABOUT</p>
+          <h2>Hi, I'm Muneeb</h2>
+        </div>
+        <p>I'm a <strong>Bachelor of Data Science student from Pakistan</strong> and an aspiring data scientist who learns by building — backed by certifications in data analytics, machine learning and business intelligence. Rather than stopping at theory, I take projects end to end — real datasets, real models, real evaluation — and publish the code so anyone can check the work.</p>
+        <p>My featured churn project is a good example: 7,043 real telecom customers, three models compared on held-out data, SHAP explanations, a working prediction app and a dashboard that puts a dollar figure on the problem.</p>
+        <ul class="focus">
+          <li>
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M3 17l5-6 4 3 6-8"/><path d="M14 6h4v4"/></svg></span>
+            <span><b>Predictive analytics</b><span>Churn, risk and forecasting models that prioritise action.</span></span>
+          </li>
+          <li>
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/></svg></span>
+            <span><b>Computer vision &amp; deep learning</b><span>Image-based AI, including facial emotion recognition.</span></span>
+          </li>
+          <li>
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 14v-3M12 14V8M17 14v-5"/></svg></span>
+            <span><b>Dashboards &amp; storytelling</b><span>Power BI and Tableau reports that turn analysis into decisions people act on.</span></span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="contact-card" id="contact">
+        <h3>Let's connect</h3>
+        <p>I'm always glad to connect with fellow students, data practitioners and anyone building with AI. The fastest way to see my work is GitHub — or reach me directly by email.</p>
+        <a class="contact-row" href="https://github.com/sardarmuneeb275" target="_blank" rel="noopener">
+          <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg></span>
+          <span><b>GitHub</b><span>github.com/sardarmuneeb275</span></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="contact-row" href="mailto:muneebulhassan775@gmail.com">
+          <span class="ic" style="background:var(--amber)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zm9 6.4L4.2 7h15.6L12 12.4z"/></svg></span>
+          <span><b>Email</b><span>muneebulhassan775@gmail.com</span></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <div class="contact-row" style="border-top:1px solid var(--line)">
+          <span class="ic" style="background:var(--accent)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.1-7-11a7 7 0 1 1 14 0c0 5.9-7 11-7 11zm0-8.5A2.5 2.5 0 1 0 12 7.5a2.5 2.5 0 0 0 0 5z"/></svg></span>
+          <span><b>Location</b><span>Pakistan</span></span>
+        </div>
+        <a class="contact-row" href="https://www.linkedin.com/in/muneeb-ul-hassan-22845027b/" target="_blank" rel="noopener">
+          <span class="ic" style="background:#0a66c2;color:#fff;font-family:Sora,sans-serif;font-weight:800;font-size:18px" aria-hidden="true">in</span>
+          <span><b>LinkedIn</b><span>linkedin.com/in/muneeb-ul-hassan-22845027b</span></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Muhammad Muneeb ul Hassan · Data Science &amp; AI</span>
+    <span>
+      <a href="#featured">Featured project</a> ·
+      <a href="#projects">Projects</a> ·
+      <a href="https://github.com/sardarmuneeb275" target="_blank" rel="noopener">GitHub ↗</a> ·
+      <a href="https://www.linkedin.com/in/muneeb-ul-hassan-22845027b/" target="_blank" rel="noopener">LinkedIn ↗</a> ·
+      <a href="mailto:muneebulhassan775@gmail.com">Email</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+// Interactive churn chart
+(function(){
+  var readout = document.getElementById('readout');
+  var rows = document.querySelectorAll('.bar-row');
+  rows.forEach(function(row){
+    function activate(){
+      rows.forEach(function(r){ r.classList.remove('active'); });
+      row.classList.add('active');
+      readout.innerHTML = row.getAttribute('data-note');
+    }
+    row.addEventListener('click', activate);
+    row.addEventListener('mouseenter', activate);
+    row.addEventListener('focus', activate);
+  });
+  // Animate bar widths in
+  requestAnimationFrame(function(){
+    setTimeout(function(){
+      document.querySelectorAll('.bar-fill').forEach(function(f){
+        f.style.width = f.getAttribute('data-width') + '%';
+      });
+    }, 120);
+  });
+})();
+
+// Project filter
+(function(){
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('#cards .card');
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      var f = chip.getAttribute('data-filter');
+      cards.forEach(function(card){
+        card.hidden = !(f === 'all' || card.getAttribute('data-cat').split(' ').indexOf(f) > -1);
+      });
+    });
+  });
+})();
+
+// Animated counters (respect reduced motion)
+(function(){
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var els = document.querySelectorAll('[data-count]');
+  function fmt(v, el){
+    var d = parseInt(el.getAttribute('data-decimals') || '0', 10);
+    if (el.getAttribute('data-format') === 'comma') return Math.round(v).toLocaleString('en-US');
+    return v.toFixed(d);
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      var el = e.target, target = parseFloat(el.getAttribute('data-count')), start = null;
+      function tick(ts){
+        if (!start) start = ts;
+        var p = Math.min((ts - start) / 1100, 1);
+        el.textContent = fmt(target * (1 - Math.pow(1 - p, 3)), el);
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  }, {threshold: .4});
+  els.forEach(function(el){ io.observe(el); });
+})();
+</script>
+</body>
+</html>
